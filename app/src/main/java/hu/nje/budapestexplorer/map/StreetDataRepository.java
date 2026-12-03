@@ -1,4 +1,4 @@
-package hu.nje.budapestexplorer;
+package hu.nje.budapestexplorer.map;
 
 import android.content.Context;
 import android.os.Handler;

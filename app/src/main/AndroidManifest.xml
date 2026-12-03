@@ -32,7 +32,7 @@
         </activity>
 
         <service
-            android:name=".WalkTrackingService"
+            android:name=".walk.WalkTrackingService"
             android:exported="false"
             android:foregroundServiceType="location" />
 

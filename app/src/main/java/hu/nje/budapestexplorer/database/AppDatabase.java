@@ -1,4 +1,4 @@
-package hu.nje.budapestexplorer;
+package hu.nje.budapestexplorer.database;
 
 import android.content.Context;
 
@@ -7,6 +7,15 @@ import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
+
+import hu.nje.budapestexplorer.map.ExploredStreetDao;
+import hu.nje.budapestexplorer.map.ExploredStreetEntity;
+import hu.nje.budapestexplorer.walk.GpsPointDao;
+import hu.nje.budapestexplorer.walk.GpsPointEntity;
+import hu.nje.budapestexplorer.walk.WalkDao;
+import hu.nje.budapestexplorer.walk.WalkEntity;
+import hu.nje.budapestexplorer.auth.UserDao;
+import hu.nje.budapestexplorer.auth.UserEntity;
 
 @Database(
         entities = {

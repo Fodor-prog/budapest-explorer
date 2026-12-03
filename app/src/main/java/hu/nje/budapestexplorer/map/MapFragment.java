@@ -1,4 +1,4 @@
-package hu.nje.budapestexplorer;
+package hu.nje.budapestexplorer.map;
 
 import android.Manifest;
 import android.content.BroadcastReceiver;
@@ -48,6 +48,12 @@ import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
+
+import hu.nje.budapestexplorer.walk.GpsPointEntity;
+import hu.nje.budapestexplorer.R;
+import hu.nje.budapestexplorer.walk.WalkRepository;
+import hu.nje.budapestexplorer.walk.WalkTrackingService;
+import hu.nje.budapestexplorer.auth.UserRepository;
 
 public class MapFragment extends Fragment {
 
@@ -231,7 +237,7 @@ public class MapFragment extends Fragment {
             });
         });
     }
-
+    //ellenőrző fügvények
     private void refreshCurrentOwnerKey() {
         Long userId = null;
 
@@ -351,11 +357,11 @@ public class MapFragment extends Fragment {
             );
             return;
         }
-
+        //Lekéri az összes utcaszámot
         int totalStreetCount =
                 streetCoverageCalculator.getTotalStreetCount();
         String ownerKey = currentOwnerKey;
-
+        //felhasználó által felfedezett utcákat kéri le
         exploredStreetRepository.getExploredStreetCount(
                 ownerKey,
                 exploredCount -> {
@@ -389,7 +395,7 @@ public class MapFragment extends Fragment {
                 }
         );
     }
-
+    //Engedélykérések
     private void requestLocationPermission() {
         if (hasFineLocationPermission()) {
             requestNotificationPermission();
@@ -505,7 +511,7 @@ public class MapFragment extends Fragment {
         trackingStatus.setText("A séta leállítása...");
         stopButton.setEnabled(false);
     }
-
+    //háttérállapotok ellenőrzése
     private void handleTrackingState(Intent intent) {
         isTracking = intent.getBooleanExtra(
                 WalkTrackingService.EXTRA_IS_TRACKING,
@@ -653,7 +659,7 @@ public class MapFragment extends Fragment {
             updateMapWithRecordedLocations();
         });
     }
-
+    //üzenetfogadások
     private void registerTrackingReceiver() {
         if (trackingReceiverRegistered) {
             return;
@@ -697,7 +703,7 @@ public class MapFragment extends Fragment {
 
         requireContext().startService(stateIntent);
     }
-
+    //Képernyő frissítések
     private void updateButtonStates() {
         if (startButton != null) {
             startButton.setEnabled(
@@ -746,7 +752,7 @@ public class MapFragment extends Fragment {
             );
         }
     }
-
+    //mentett séták betöltése
     private void loadSavedWalkOnMap() {
         Bundle arguments = getArguments();
 
@@ -820,7 +826,7 @@ public class MapFragment extends Fragment {
             updateMapWithRecordedLocations();
         });
     }
-
+    //Útvonalak megjelenítése
     private void updateMapWithRecordedLocations() {
         if (mapStyle == null || recordedLocations.isEmpty()) {
             return;
@@ -927,6 +933,7 @@ public class MapFragment extends Fragment {
         routeSource = null;
     }
 
+    //Android-életciklus metódusok
     @Override
     public void onStart() {
         super.onStart();

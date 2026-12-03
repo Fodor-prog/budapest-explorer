@@ -1,4 +1,4 @@
-package hu.nje.budapestexplorer;
+package hu.nje.budapestexplorer.auth;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -14,11 +14,13 @@ import androidx.navigation.Navigation;
 
 import java.util.Arrays;
 
-public class RegisterFragment extends Fragment {
+import hu.nje.budapestexplorer.R;
+
+public class LoginFragment extends Fragment {
 
     private UserRepository userRepository;
 
-    public RegisterFragment() {
+    public LoginFragment() {
         // Kötelező üres konstruktor
     }
 
@@ -29,7 +31,7 @@ public class RegisterFragment extends Fragment {
             Bundle savedInstanceState
     ) {
         return inflater.inflate(
-                R.layout.fragment_register,
+                R.layout.fragment_login,
                 container,
                 false
         );
@@ -44,29 +46,26 @@ public class RegisterFragment extends Fragment {
 
         userRepository = new UserRepository(requireContext());
 
-        EditText emailInput = view.findViewById(R.id.edit_register_email);
-        EditText passwordInput =
-                view.findViewById(R.id.edit_register_password);
-        EditText confirmPasswordInput =
-                view.findViewById(R.id.edit_register_password_confirm);
+        EditText emailInput = view.findViewById(R.id.edit_login_email);
+        EditText passwordInput = view.findViewById(R.id.edit_login_password);
 
-        view.findViewById(R.id.button_register_to_login)
+        view.findViewById(R.id.button_login_to_register)
                 .setOnClickListener(button ->
                         Navigation.findNavController(view)
                                 .navigate(
-                                        R.id.action_registerFragment_to_loginFragment
+                                        R.id.action_loginFragment_to_registerFragment
                                 )
                 );
 
-        view.findViewById(R.id.button_register_to_profile)
+        view.findViewById(R.id.button_login_to_profile)
                 .setOnClickListener(button ->
                         Navigation.findNavController(view)
                                 .navigate(
-                                        R.id.action_registerFragment_to_profileFragment
+                                        R.id.action_loginFragment_to_profileFragment
                                 )
                 );
 
-        view.findViewById(R.id.button_register_submit)
+        view.findViewById(R.id.button_login_submit)
                 .setOnClickListener(button -> {
                     String email = emailInput.getText()
                             .toString()
@@ -76,39 +75,15 @@ public class RegisterFragment extends Fragment {
                             .toString()
                             .toCharArray();
 
-                    char[] confirmedPassword =
-                            confirmPasswordInput.getText()
-                                    .toString()
-                                    .toCharArray();
-
-                    if (email.isEmpty()) {
+                    if (email.isEmpty() || password.length == 0) {
                         clearPassword(password);
-                        clearPassword(confirmedPassword);
-                        showMessage("Add meg az e-mail-címedet.");
+                        showMessage("Add meg az e-mail-címedet és a jelszavadat.");
                         return;
                     }
 
-                    if (password.length < 8) {
-                        clearPassword(password);
-                        clearPassword(confirmedPassword);
-                        showMessage(
-                                "A jelszó legalább 8 karakter hosszú legyen."
-                        );
-                        return;
-                    }
-
-                    if (!Arrays.equals(password, confirmedPassword)) {
-                        clearPassword(password);
-                        clearPassword(confirmedPassword);
-                        showMessage("A két jelszó nem egyezik.");
-                        return;
-                    }
-
-                    clearPassword(confirmedPassword);
                     passwordInput.setText("");
-                    confirmPasswordInput.setText("");
 
-                    userRepository.register(
+                    userRepository.login(
                             email,
                             password,
                             result -> {
@@ -118,13 +93,23 @@ public class RegisterFragment extends Fragment {
 
                                 switch (result) {
                                     case SUCCESS:
-                                        showMessage(
-                                                "A fiók létrejött."
-                                        );
+                                        showMessage("Sikeres bejelentkezés.");
                                         Navigation.findNavController(view)
                                                 .navigate(
-                                                        R.id.action_registerFragment_to_profileFragment
+                                                        R.id.action_loginFragment_to_profileFragment
                                                 );
+                                        break;
+
+                                    case INVALID_CREDENTIALS:
+                                        showMessage(
+                                                "Hibás e-mail-cím vagy jelszó."
+                                        );
+                                        break;
+
+                                    case INVALID_INPUT:
+                                        showMessage(
+                                                "Ellenőrizd a megadott adatokat."
+                                        );
                                         break;
 
                                     case EMAIL_ALREADY_REGISTERED:
@@ -133,21 +118,9 @@ public class RegisterFragment extends Fragment {
                                         );
                                         break;
 
-                                    case INVALID_INPUT:
-                                        showMessage(
-                                                "Ellenőrizd az e-mail-címet és a jelszót."
-                                        );
-                                        break;
-
-                                    case INVALID_CREDENTIALS:
-                                        showMessage(
-                                                "Ellenőrizd a megadott adatokat."
-                                        );
-                                        break;
-
                                     case ERROR:
                                         showMessage(
-                                                "Nem sikerült létrehozni a fiókot."
+                                                "Nem sikerült bejelentkezni."
                                         );
                                         break;
                                 }

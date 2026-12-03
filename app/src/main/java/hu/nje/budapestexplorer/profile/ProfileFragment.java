@@ -1,4 +1,4 @@
-package hu.nje.budapestexplorer;
+package hu.nje.budapestexplorer.profile;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -20,6 +20,12 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
+
+import hu.nje.budapestexplorer.R;
+import hu.nje.budapestexplorer.walk.WalkEntity;
+import hu.nje.budapestexplorer.walk.WalkRepository;
+import hu.nje.budapestexplorer.auth.UserRepository;
+import hu.nje.budapestexplorer.map.MapFragment;
 
 public class ProfileFragment extends Fragment {
 

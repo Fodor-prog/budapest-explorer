@@ -1,4 +1,4 @@
-package hu.nje.budapestexplorer;
+package hu.nje.budapestexplorer.walk;
 
 import android.Manifest;
 import android.app.Notification;
@@ -31,6 +31,10 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+
+import hu.nje.budapestexplorer.map.ExploredStreetRepository;
+import hu.nje.budapestexplorer.map.StreetCoverageCalculator;
+import hu.nje.budapestexplorer.map.StreetDataRepository;
 
 public class WalkTrackingService extends Service {
 

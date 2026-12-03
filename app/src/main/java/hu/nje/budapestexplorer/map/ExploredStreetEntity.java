@@ -1,4 +1,4 @@
-package hu.nje.budapestexplorer;
+package hu.nje.budapestexplorer.map;
 
 import androidx.annotation.NonNull;
 import androidx.room.Entity;

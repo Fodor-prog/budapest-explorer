@@ -1,4 +1,4 @@
-package hu.nje.budapestexplorer;
+package hu.nje.budapestexplorer.walk;
 
 import androidx.room.Entity;
 import androidx.room.Index;

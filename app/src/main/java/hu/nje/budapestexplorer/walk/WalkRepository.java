@@ -1,4 +1,4 @@
-package hu.nje.budapestexplorer;
+package hu.nje.budapestexplorer.walk;
 
 import android.content.Context;
 import android.os.Handler;
@@ -8,6 +8,9 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
+
+import hu.nje.budapestexplorer.database.AppDatabase;
+
 public class WalkRepository {
 
     private static final ExecutorService databaseExecutor =

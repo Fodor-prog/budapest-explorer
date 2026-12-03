@@ -1,4 +1,4 @@
-package hu.nje.budapestexplorer;
+package hu.nje.budapestexplorer.auth;
 
 import androidx.room.Dao;
 import androidx.room.Insert;

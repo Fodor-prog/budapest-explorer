@@ -1,4 +1,4 @@
-package hu.nje.budapestexplorer;
+package hu.nje.budapestexplorer.profile;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,6 +13,9 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+
+import hu.nje.budapestexplorer.R;
+import hu.nje.budapestexplorer.walk.WalkEntity;
 
 public class WalkAdapter extends RecyclerView.Adapter<WalkAdapter.WalkViewHolder> {
 

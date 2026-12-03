@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/mapFragment"
-        android:name="hu.nje.budapestexplorer.MapFragment"
+        android:name="hu.nje.budapestexplorer.map.MapFragment"
         android:label="Térkép">
 
         <action
@@ -17,7 +17,7 @@
 
     <fragment
         android:id="@+id/profileFragment"
-        android:name="hu.nje.budapestexplorer.ProfileFragment"
+        android:name="hu.nje.budapestexplorer.profile.ProfileFragment"
         android:label="Profil">
 
         <action
@@ -39,7 +39,7 @@
 
     <fragment
         android:id="@+id/loginFragment"
-        android:name="hu.nje.budapestexplorer.LoginFragment"
+        android:name="hu.nje.budapestexplorer.auth.LoginFragment"
         android:label="Bejelentkezés">
 
         <action
@@ -57,7 +57,7 @@
 
     <fragment
         android:id="@+id/registerFragment"
-        android:name="hu.nje.budapestexplorer.RegisterFragment"
+        android:name="hu.nje.budapestexplorer.auth.RegisterFragment"
         android:label="Regisztráció">
 
         <action
@@ -75,7 +75,7 @@
 
     <fragment
         android:id="@+id/streetDetailFragment"
-        android:name="hu.nje.budapestexplorer.StreetDetailFragment"
+        android:name="hu.nje.budapestexplorer.map.StreetDetailFragment"
         android:label="Utca részletei">
 
         <action
