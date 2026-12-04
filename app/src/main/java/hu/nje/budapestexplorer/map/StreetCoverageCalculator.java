@@ -16,17 +16,28 @@ import java.util.Set;
 
 public class StreetCoverageCalculator {
 
+    //20 méterenként mér új pontot
     private static final double DEFAULT_MATCH_DISTANCE_METERS = 20.0;
+    //5 méter min utcahossz
     private static final double ENDPOINT_JOIN_DISTANCE_METERS = 5.0;
+    //Térbeli rács négyzet 5 méter
     private static final double ENDPOINT_GRID_SIZE_METERS = 5.0;
+    // A hosszúsági koordináta méterre vetítéséhez használt közelítő budapesti szélesség.
     private static final double REFERENCE_LATITUDE = 47.5;
+
+    //a földrajzi koordináták és a méter közötti közelítő átváltáshoz szükséges értékek.
     private static final double METERS_PER_LATITUDE_DEGREE = 111132.0;
     private static final double METERS_PER_LONGITUDE_DEGREE = 111320.0;
 
+    //A GeoJSON-fájlból beolvasott, érvényes utcavonal-szakaszokat tartalmazza.
     private final List<StreetSegment> streetSegments = new ArrayList<>();
+    //Az utcákat az azonosítójuk alapján keresi vissza. A kulcs egy String típusú utcazonosító, az érték pedig a hozzá tartozó StreetReco
     private final Map<String, StreetRecord> streetsById = new HashMap<>();
+    //A már felfedezett utcák azonosítóit tartalmazza.
     private final Set<String> exploredStreetIds = new HashSet<>();
 
+
+    // Az utcahálózat előkészítése
     public StreetCoverageCalculator(FeatureCollection streetFeatures) {
         List<StreetSegment> importedSegments = readStreetSegments(streetFeatures);
 
@@ -60,6 +71,7 @@ public class StreetCoverageCalculator {
 
         Map<Integer, StreetRecord> recordsByComponent = new HashMap<>();
 
+        //A szakaszok végpontjainak összekapcsolása
         for (int segmentIndex = 0;
              segmentIndex < importedSegments.size();
              segmentIndex++) {
@@ -101,6 +113,7 @@ public class StreetCoverageCalculator {
         }
     }
 
+    //GPS-helyzethez legközelebbi utca keresése
     public StreetMatch findNearestStreet(Location location) {
         return findNearestStreet(
                 location,
@@ -108,6 +121,7 @@ public class StreetCoverageCalculator {
         );
     }
 
+    //Távolságot is fogadó változat
     public StreetMatch findNearestStreet(
             Location location,
             double maximumDistanceMeters
@@ -115,10 +129,12 @@ public class StreetCoverageCalculator {
         if (location == null || maximumDistanceMeters <= 0) {
             return null;
         }
-
+        //A GPS-koordináták kiolvasása
         double latitude = location.getLatitude();
         double longitude = location.getLongitude();
 
+        //hosszúsági fok hány méter
+        //a hosszúsági fok méterben mért távolsága a szélességi helyzettől függ
         double metersPerLongitudeDegree =
                 METERS_PER_LONGITUDE_DEGREE
                         * Math.cos(Math.toRadians(latitude));
@@ -127,6 +143,7 @@ public class StreetCoverageCalculator {
             metersPerLongitudeDegree = 1.0;
         }
 
+        //előszűrés és szakaszok vizsgálata
         double latitudePadding =
                 maximumDistanceMeters / METERS_PER_LATITUDE_DEGREE;
 
@@ -168,7 +185,7 @@ public class StreetCoverageCalculator {
 
         return nearestStreet;
     }
-
+    //Utca felfedezésének megjelölése
     public boolean markStreetAsExplored(StreetMatch streetMatch) {
         if (streetMatch == null
                 || !streetsById.containsKey(streetMatch.streetId)) {
@@ -177,15 +194,16 @@ public class StreetCoverageCalculator {
 
         return exploredStreetIds.add(streetMatch.streetId);
     }
-
+    //felfedezett utcák száma
     public int getExploredStreetCount() {
         return exploredStreetIds.size();
     }
 
+    //Összes utcaszám
     public int getTotalStreetCount() {
         return streetsById.size();
     }
-
+    //felfedezés százalék
     public double getExploredPercentage() {
         if (streetsById.isEmpty()) {
             return 0.0;
@@ -196,6 +214,8 @@ public class StreetCoverageCalculator {
                 / streetsById.size();
     }
 
+    //Új listát hoz létre, végigmegy a exploredStreetIds azonosítóin,
+    // és mindegyikhez megkeresi az utca rekordját.
     public List<StreetMatch> getExploredStreets() {
         List<StreetMatch> exploredStreets = new ArrayList<>();
 
@@ -216,6 +236,7 @@ public class StreetCoverageCalculator {
         return exploredStreets;
     }
 
+    //Érvényes utcaszakaszok beolvasása
     private static List<StreetSegment> readStreetSegments(
             FeatureCollection streetFeatures
     ) {
@@ -263,6 +284,8 @@ public class StreetCoverageCalculator {
         return importedSegments;
     }
 
+
+    //utcaszakaszok összekapcsolása
     private static void connectEndpoint(
             int segmentIndex,
             Point endpoint,
@@ -328,6 +351,7 @@ public class StreetCoverageCalculator {
                 .add(segmentIndex);
     }
 
+    //Rácskulcs és koordináták átalakítása
     private static String getCellKey(
             String streetName,
             int gridX,
@@ -358,6 +382,7 @@ public class StreetCoverageCalculator {
         );
     }
 
+    //Két földrajzi pont távolsága
     private static double getDistanceMeters(
             Point firstPoint,
             Point secondPoint
@@ -395,7 +420,7 @@ public class StreetCoverageCalculator {
 
         return firstWayId.compareTo(secondWayId) < 0;
     }
-
+    //geojson-ból kiolvassa az id-t
     private static long getWayNumber(String osmWayId) {
         int separatorIndex = osmWayId.lastIndexOf('/');
 
@@ -410,6 +435,7 @@ public class StreetCoverageCalculator {
         }
     }
 
+    //keresés eredményét tartalmazza
     public static class StreetMatch {
 
         private final String streetId;
@@ -426,6 +452,7 @@ public class StreetCoverageCalculator {
             this.distanceMeters = distanceMeters;
         }
 
+
         public String getStreetId() {
             return streetId;
         }
@@ -439,6 +466,7 @@ public class StreetCoverageCalculator {
         }
     }
 
+    // Belső adatcsomagok összekapcsolt szakaszokhoz
     private static class StreetRecord {
 
         private String streetId;
@@ -454,6 +482,7 @@ public class StreetCoverageCalculator {
         }
     }
 
+    //gyetlen GeoJSON-vonalból létrehozott utcaszakaszt képvisel
     private static class StreetSegment {
 
         private final String streetName;
